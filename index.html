@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff776d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Guarda los lugares y actividades que quieres hacer después.">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css">
+<title>VoyLuego</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#home" aria-label="Ir al inicio"><img src="uploads/voyluegotrans.png" alt="VoyLuego"><span class="brand-name">Voy<span>Luego</span></span></a><button class="icon-btn" id="installBtn" aria-label="Instalar app" hidden>＋</button></header>
+<main id="appMain">
+<section class="view active" id="homeView">
+<div class="home-intro"><div><p class="eyebrow" id="homeGreeting">TU PRÓXIMA HISTORIA</p><h1>Guarda lo que<br>quieres hacer<span class="accent-dot">.</span></h1><p class="subhead">Ideas para un luego que sí llega.</p></div><div class="pending-bubble"><strong id="pendingCount">0</strong><span>pendientes</span></div></div>
+<div class="create-grid"><button class="create-card place-card" data-action="place"><span class="card-icon">📍</span><span class="card-label">Guardar lugar<br>deseado</span><span class="card-arrow">↗</span></button><button class="create-card activity-card" data-action="activity"><span class="card-icon">✍️</span><span class="card-label">Guardar actividad<br>deseada</span><span class="card-arrow">↗</span></button><button class="create-card voice-card" data-action="voice"><span class="card-icon">🎤</span><span class="card-label">Dictar actividad</span><span class="card-arrow">↗</span></button></div>
+<div class="section-heading"><div><p class="eyebrow">A MANO</p><h2>Últimos planes</h2></div><button class="text-link" data-tab="list">Ver todo <span>→</span></button></div>
+<div class="preview-list" id="homePreview"></div>
+</section>
+<section class="view" id="listView"><div class="page-heading"><p class="eyebrow">TU COLECCIÓN</p><h1>Todos tus planes</h1><p class="muted" id="listCount"></p></div><div class="list-controls"><label class="search-box">⌕ <input id="searchInput" placeholder="Buscar un plan…" autocomplete="off"></label><select id="typeFilter" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option></select></div><div class="sort-row"><span>Ordenar por</span><select id="listSort"><option value="new">Más reciente</option><option value="old">Más antiguo</option><option value="near">Por cercanía</option></select></div><div id="listItems" class="plan-list"></div></section>
+<section class="view" id="todayView"><div class="today-heading"><div><p class="eyebrow">UN PLAN PARA HOY</p><h1>¿Qué puedo<br>hacer hoy?</h1><p class="muted" id="todayMeta"></p></div><button class="surprise-mini" id="surpriseBtn" aria-label="Sorpréndeme">🎲</button></div><div class="weather-line" id="weatherLine"><span>🌤️</span><span id="weatherText">Clima a tu alrededor</span><button id="weatherRefresh" title="Actualizar clima">↻</button></div><div class="filter-section"><div class="filter-title">Explorar por</div><div class="filter-chips" id="todayFilters"></div><div id="filterOptions" class="filter-options"></div></div><div class="today-sort"><span>Orden</span><select id="todaySort"><option value="random">Aleatorio</option><option value="near">Más cercano</option><option value="new">Más reciente</option><option value="old">Más antiguo</option><option value="reminder">Recordatorio próximo</option><option value="alpha">Alfabético</option></select></div><div id="todayItems" class="plan-list"></div></section>
+<section class="view" id="remindersView"><div class="page-heading"><p class="eyebrow">NO LO DEJES PARA DESPUÉS</p><h1>Recordatorios</h1><p class="muted">Las alarmas suenan mientras VoyLuego está abierta. Si la cierras, avisará al volver.</p></div><div class="calendar-card"><div class="calendar-head"><button class="icon-btn" id="prevMonth">‹</button><h2 id="monthLabel"></h2><button class="icon-btn" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div><div class="section-heading reminder-title"><div><p class="eyebrow">LO QUE VIENE</p><h2>Próximos</h2></div></div><div id="reminderList" class="plan-list"></div></section>
+</main>
+<nav class="bottom-nav" aria-label="Navegación principal"><button class="nav-item active" data-tab="home"><span>⌂</span><small>Inicio</small></button><button class="nav-item" data-tab="list"><span>▤</span><small>Lista</small></button><button class="nav-item" data-tab="today"><span>✦</span><small>¿Qué hago?</small></button><button class="nav-item" data-tab="reminders"><span>◷</span><small>Recordatorios</small></button></nav>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast" role="status"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js" type="module"></script>
+</body></html>
